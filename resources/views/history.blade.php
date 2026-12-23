@@ -25,7 +25,8 @@
             ₹{{ App\Support\Money::format($order->tax_paise) }}</div>
           <strong>Total ₹{{ App\Support\Money::format($order->grand_total_paise) }}</strong>
           @if($order->amount_tendered_paise !== null)
-            <p>Paid ₹{{ App\Support\Money::format($order->amount_tendered_paise) }} · Change ₹{{ App\Support\Money::format($order->change_due_paise) }}</p>
+            <p>Paid ₹{{ App\Support\Money::format($order->amount_tendered_paise) }} · Change
+              ₹{{ App\Support\Money::format($order->change_due_paise) }}</p>
           @endif
           <div class="actions">
             <a href="{{ URL::signedRoute('receipt', ['order' => $order]) }}">View receipt</a>

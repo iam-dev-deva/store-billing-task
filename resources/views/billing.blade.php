@@ -2,16 +2,43 @@
 @section('title', 'New Order')
 @section('content')
   <style>
-    #lines .product-search { width:100%; min-width:170px; }
-    #product-options {
-      position:fixed; z-index:60; overflow:auto; overscroll-behavior:contain;
-      background:white; border:1px solid var(--line); border-radius:6px;
-      box-shadow:0 8px 22px #14253a26; padding:4px;
+    #lines .product-search {
+      width: 100%;
+      min-width: 170px;
     }
-    #product-options > div { padding:9px 10px; border-radius:4px; cursor:pointer; }
-    #product-options small { display:block; color:var(--muted); }
-    #product-options [aria-disabled="true"] { opacity:.65; cursor:not-allowed; }
-    #product-options [aria-selected="true"], #product-options [aria-disabled="false"]:hover { background:#e5efff; }
+
+    #product-options {
+      position: fixed;
+      z-index: 60;
+      overflow: auto;
+      overscroll-behavior: contain;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      box-shadow: 0 8px 22px #14253a26;
+      padding: 4px;
+    }
+
+    #product-options>div {
+      padding: 9px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    #product-options small {
+      display: block;
+      color: var(--muted);
+    }
+
+    #product-options [aria-disabled="true"] {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    #product-options [aria-selected="true"],
+    #product-options [aria-disabled="false"]:hover {
+      background: #e5efff;
+    }
   </style>
   <div id="product-options" role="listbox" aria-label="Products" hidden></div>
   <main>
@@ -60,14 +87,17 @@
         </div>
         <div>
           <button type="button" class="go" id="bill">Generate bill</button>
-          <div class="muted" style="margin-top:6px">Opens the receipt and queues a simulated email with the PDF attached.</div>
+          <div class="muted" style="margin-top:6px">Opens the receipt and queues a simulated email with the PDF attached.
+          </div>
         </div>
       </div>
     </div>
 
     <aside>
       <div class="panel"><strong>Low stock</strong>
-        <ul id="low"><li>Loading stock…</li></ul>
+        <ul id="low">
+          <li>Loading stock…</li>
+        </ul>
         <a class="forward" href="{{ route('low-stock') }}">View low stock</a>
       </div>
     </aside>
@@ -146,7 +176,7 @@
       for (const option of options.children) option.setAttribute('aria-selected', String(option === item));
       if (item) {
         activeSearch.setAttribute('aria-activedescendant', item.id);
-        item.scrollIntoView({block:'nearest'});
+        item.scrollIntoView({ block: 'nearest' });
       } else activeSearch.removeAttribute('aria-activedescendant');
     }
 
@@ -183,7 +213,7 @@
 
     function productSearch() {
       const field = Object.assign(document.createElement('input'), {
-        type:'search', className:'product-search', placeholder:'Search name or code', autocomplete:'off', required:true
+        type: 'search', className: 'product-search', placeholder: 'Search name or code', autocomplete: 'off', required: true
       });
       field.setAttribute('role', 'combobox');
       field.setAttribute('aria-label', 'Product');
@@ -316,7 +346,7 @@
       try {
         sessionStorage.setItem(draftKey, JSON.stringify({
           email: $('email').value, name: $('name').value, paid: $('tendered').value,
-          rows: lineData().map(({tr}) => [tr._refs.sel.dataset.id, tr._refs.qty.value])
+          rows: lineData().map(({ tr }) => [tr._refs.sel.dataset.id, tr._refs.qty.value])
         }));
       } catch { /* The browser may block tab storage. */ }
     });
@@ -350,7 +380,7 @@
     document.addEventListener('click', event => {
       const link = event.target.closest('a[href]');
       if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
-          event.shiftKey || event.altKey || link.target || !hasDraft()) return;
+        event.shiftKey || event.altKey || link.target || !hasDraft()) return;
       event.preventDefault();
       if (document.querySelector('main').inert) return;
       discardIfNeeded(() => {

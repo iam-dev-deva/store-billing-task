@@ -170,17 +170,30 @@
     }
 
     dialog {
-      width:min(420px, 92vw);
-      border:0;
-      border-radius:12px;
-      padding:24px;
-      color:var(--ink);
-      box-shadow:0 16px 60px #14253a40;
+      width: min(420px, 92vw);
+      border: 0;
+      border-radius: 12px;
+      padding: 24px;
+      color: var(--ink);
+      box-shadow: 0 16px 60px #14253a40;
     }
-    dialog::backdrop { background:#101c30a6; }
-    dialog h2 { font-size:19px; }
-    dialog p { color:var(--muted); }
-    dialog .actions { justify-content:flex-end; margin-top:22px; }
+
+    dialog::backdrop {
+      background: #101c30a6;
+    }
+
+    dialog h2 {
+      font-size: 19px;
+    }
+
+    dialog p {
+      color: var(--muted);
+    }
+
+    dialog .actions {
+      justify-content: flex-end;
+      margin-top: 22px;
+    }
 
     .error {
       color: var(--err);
@@ -239,7 +252,9 @@
       outline-offset: 3px;
     }
 
-    nav a:focus-visible { outline-color: #93c5fd; }
+    nav a:focus-visible {
+      outline-color: #93c5fd;
+    }
 
     nav a {
       padding: 8px 12px;
@@ -302,13 +317,20 @@
       border-color: var(--accent);
     }
 
-    main a:active { background: #cfe4ff; }
+    main a:active {
+      background: #cfe4ff;
+    }
+
     main a.download {
       background: var(--go);
       border-color: var(--go);
       color: white;
     }
-    main a.download:hover { background: #14642f; }
+
+    main a.download:hover {
+      background: #14642f;
+    }
+
     main a.download::before {
       content: "";
       width: 16px;
@@ -316,12 +338,34 @@
       background: currentColor;
       mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5'/%3E%3C/svg%3E") center / contain no-repeat;
     }
-    aside a { width: 100%; }
-    .filters a { color: #43546a; background: white; border-color: var(--line); }
-    .filters a:hover { background: #edf2f7; border-color: var(--muted); }
-    .pager a[rel="prev"]::before { content: "←"; }
-    .pager a[rel="next"]::after, .forward::after { content: "→"; }
-    .pager a[rel="next"] { margin-left: auto; }
+
+    aside a {
+      width: 100%;
+    }
+
+    .filters a {
+      color: #43546a;
+      background: white;
+      border-color: var(--line);
+    }
+
+    .filters a:hover {
+      background: #edf2f7;
+      border-color: var(--muted);
+    }
+
+    .pager a[rel="prev"]::before {
+      content: "←";
+    }
+
+    .pager a[rel="next"]::after,
+    .forward::after {
+      content: "→";
+    }
+
+    .pager a[rel="next"] {
+      margin-left: auto;
+    }
 
     .panel+.panel {
       margin-top: 14px;
@@ -358,33 +402,102 @@
         min-width: 145px;
       }
     }
-    .print-only, #notes:empty { display:none; }
-    #notes { font-size:14px; }
-    #exact { margin-top:10px; background:var(--ink); font-size:13px; }
-    #receipt, article { overflow-wrap:anywhere; }
-    input[readonly] { background:var(--bg); }
-    .actions { flex-wrap:wrap; }
-    @media(max-width:600px) {
-      .row2 { grid-template-columns:1fr; }
-      .actions button, main a { min-height:44px; }
-      .checkout-lines, .checkout-lines tbody { display:block; }
-      .checkout-lines thead { position:absolute; clip-path:inset(100%); }
-      .checkout-lines tr {
-        display:grid;
-        grid-template-columns:78px minmax(0,1fr) minmax(0,1fr);
-        gap:10px;
-        padding:12px;
-        border-bottom:1px solid var(--line);
-      }
-      .checkout-lines td { padding:0; border:0; overflow-wrap:anywhere; }
-      .checkout-lines td:first-child { grid-column:1/-1; }
-      .checkout-lines td:last-child { grid-column:1/-1; text-align:right; }
-      .checkout-lines td::before { display:block; color:var(--muted); font-size:13px; margin-bottom:4px; }
-      .checkout-lines td:nth-child(2)::before { content:"Qty"; }
-      .checkout-lines td:nth-child(3)::before { content:"Unit price"; }
-      .checkout-lines td:nth-child(4)::before { content:"Line total"; }
-      .checkout-lines button.link { padding:8px; }
+
+    .print-only,
+    #notes:empty {
+      display: none;
     }
+
+    #notes {
+      font-size: 14px;
+    }
+
+    #exact {
+      margin-top: 10px;
+      background: var(--ink);
+      font-size: 13px;
+    }
+
+    #receipt,
+    article {
+      overflow-wrap: anywhere;
+    }
+
+    input[readonly] {
+      background: var(--bg);
+    }
+
+    .actions {
+      flex-wrap: wrap;
+    }
+
+    @media(max-width:600px) {
+      .row2 {
+        grid-template-columns: 1fr;
+      }
+
+      .actions button,
+      main a {
+        min-height: 44px;
+      }
+
+      .checkout-lines,
+      .checkout-lines tbody {
+        display: block;
+      }
+
+      .checkout-lines thead {
+        position: absolute;
+        clip-path: inset(100%);
+      }
+
+      .checkout-lines tr {
+        display: grid;
+        grid-template-columns: 78px minmax(0, 1fr) minmax(0, 1fr);
+        gap: 10px;
+        padding: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .checkout-lines td {
+        padding: 0;
+        border: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .checkout-lines td:first-child {
+        grid-column: 1/-1;
+      }
+
+      .checkout-lines td:last-child {
+        grid-column: 1/-1;
+        text-align: right;
+      }
+
+      .checkout-lines td::before {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
+
+      .checkout-lines td:nth-child(2)::before {
+        content: "Qty";
+      }
+
+      .checkout-lines td:nth-child(3)::before {
+        content: "Unit price";
+      }
+
+      .checkout-lines td:nth-child(4)::before {
+        content: "Line total";
+      }
+
+      .checkout-lines button.link {
+        padding: 8px;
+      }
+    }
+
     @media screen {
       header {
         position: sticky;
@@ -392,15 +505,38 @@
         z-index: 50;
         box-shadow: 0 2px 6px #14253a20;
       }
-      html { scroll-padding-top: calc(var(--header-height, 64px) + 12px); }
+
+      html {
+        scroll-padding-top: calc(var(--header-height, 64px) + 12px);
+      }
     }
+
     @media print {
-      body { background:white; color:black; }
+      body {
+        background: white;
+        color: black;
+      }
+
       body:has(#receipt .bill) :is(header, aside, #toasts, main > div > :not(#receipt), #receipt .actions),
-      body:has(.printing) :is(header, #toasts, main > :not(.printing), .printing .actions) { display:none; }
-      main { display:block; margin:0; padding:0; }
-      .printing .print-only { display:block; }
-      .bill, .printing { border:0; padding:0; }
+      body:has(.printing) :is(header, #toasts, main > :not(.printing), .printing .actions) {
+        display: none;
+      }
+
+      main {
+        display: block;
+        margin: 0;
+        padding: 0;
+      }
+
+      .printing .print-only {
+        display: block;
+      }
+
+      .bill,
+      .printing {
+        border: 0;
+        padding: 0;
+      }
     }
   </style>
 </head>
