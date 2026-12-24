@@ -163,3 +163,8 @@ go through the task requirements and check is anything missing.
 ```text
 generate prompt log
 ```
+## 28. Final Checklist
+
+```text
+finally check once we meet all requirements 
+```

@@ -1,6 +1,6 @@
 # Store Order & Inventory Mini-System
 
-Laravel 13 app for products, customers, orders, tax and stock across billing counters.
+This Laravel 13 application lets cashiers create orders, calculate tax and change, and issue PDF receipts. All counters share the same inventory. The Products, Low Stock and Order History screens show current stock and previous purchases.
 
 ## First-time setup
 
@@ -15,13 +15,23 @@ php artisan migrate --seed
 php artisan serve
 ```
 
-Open http://127.0.0.1:8000. On subsequent starts just run `php artisan serve`. Keep the existing application key.
+In a second terminal, start the confirmation worker with `php artisan queue:work database`. Open http://127.0.0.1:8000. On subsequent runs, start only the server and worker. Keep the existing key and database.
 
-Run `php artisan test` in a separate terminal. PHPUnit uses an in-memory SQLite database.
+The worker records simulated confirmations in `storage/logs/laravel.log`. Open the browser console before checkout to see the queued message and the worker's confirmation on the receipt page. Both processes must share the same database and cache.
 
-Keep `php artisan queue:work database` running in a second terminal. With `QUEUE_CONNECTION=database`, confirmations wait in the jobs table until the worker processes them and logs them to `storage/logs/laravel.log`.
+## Try a checkout
 
-## Railway deployment
+1. Open **New Order** and enter `thomas@example.com`. Leave the email field to load the seeded customer's name.
+2. Search for `BREAD-01`, choose Bread and enter a quantity of 2. On a freshly seeded database, the subtotal is ₹80, tax is ₹4 and the total is ₹84.
+3. Enter ₹100 and click **Generate bill**. The receipt shows ₹16 change. Use **Download PDF** to save it.
+4. Open **Products** and check that Bread now has 2 units left. Search **Order History** with the same email to reopen the receipt.
+5. Try ordering 3 more units of Bread. The app reports insufficient stock and leaves the remaining 2 units unchanged.
+
+## Tests
+
+Run `php artisan test` in a separate terminal. Most database tests use in-memory SQLite. The concurrent checkout test uses a temporary SQLite file shared by two PHP processes and a queue worker.
+
+## Optional Railway deployment
 
 Set `APP_ENV=production`, `APP_DEBUG=false` and `APP_URL` to the public HTTPS URL. Generate a separate production key once with `php artisan key:generate --show` and store the output in Railway's `APP_KEY` variable. Keep the same key across deployments and workers.
 
@@ -46,4 +56,4 @@ Use a persistent database shared by the web app and queue worker. For PostgreSQL
 - **Low stock** means stock strictly below the threshold.
 - **Receipts** open after checkout and are available from Order History. Signed links allow printing and PDF download. Payment balance shows change due when payment was recorded.
 - **Confirmation email** runs after commit. The worker generates the receipt with Dompdf, attaches it to an in-memory email and logs the simulated delivery and attachment size. No SMTP credentials are needed. Restart existing workers with `php artisan queue:restart` and start `php artisan queue:work database` again.
-- **No auth** on the API, as the brief doesn't ask for it; it would be the first production addition.
+- **Access** is unauthenticated. Anyone with the app URL can place orders and look up history by email. Use sample data and restrict access to the demo.

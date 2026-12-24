@@ -60,7 +60,8 @@
           }
         }
       } catch {
-             console.warn('Email simulation not confirmed yet. Check the queue worker logs.');
+        console.warn('Could not check email status. Check the queue worker logs.');
+        return;
       }
       console.warn('Email simulation not confirmed yet. Check the queue worker logs.');
     }
