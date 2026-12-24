@@ -13,12 +13,18 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Cache;
 
 class SendOrderConfirmation implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     public int $tries = 3;
+
+    public static function statusKey(Order $order): string
+    {
+        return 'receipt-email:'.$order->id.':'.$order->created_at->timestamp;
+    }
 
     public function __construct(public int $orderId)
     {
@@ -43,13 +49,17 @@ class SendOrderConfirmation implements ShouldQueue
                     ->attachData($bytes, $filename, ['mime' => 'application/pdf']);
             }
         );
-        Log::info('Order confirmation email sent', [
+        $confirmation = [
             'simulated' => true,
             'attachment' => $filename,
             'attachment_bytes' => strlen($bytes),
             'order' => $order->number,
             'to' => $order->customer->email,
             'grand_total' => Money::format($order->grand_total_paise),
-        ]);
+        ];
+        Log::info('Order confirmation email sent', $confirmation);
+        unset($confirmation['to']);
+        // A failed browser status update should never retry the email.
+        rescue(fn () => Cache::put(self::statusKey($order), $confirmation, now()->addHour()));
     }
 }

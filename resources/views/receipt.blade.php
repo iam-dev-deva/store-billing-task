@@ -46,9 +46,28 @@
     <p class="muted">The queue worker simulates sending the PDF to the customer. No email leaves the application.</p>
   </main>
   <script>
+    async function logConfirmation() {
+      console.log('Order confirmation queued for simulation', { order: @js($order->number) });
+      try {
+        for (let attempt = 0; attempt < 15; attempt++) {
+          if (attempt) await new Promise(resolve => setTimeout(resolve, 2000));
+          const response = await fetch(location.href, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+          if (!response.ok) break;
+          const { confirmation } = await response.json();
+          if (confirmation) {
+            console.log('Order confirmation email simulated', confirmation);
+            return;
+          }
+        }
+      } catch {
+             console.warn('Email simulation not confirmed yet. Check the queue worker logs.');
+      }
+      console.warn('Email simulation not confirmed yet. Check the queue worker logs.');
+    }
     if (location.hash === '#created') {
       toast('success', 'Order saved. Your receipt is ready.');
       history.replaceState(null, '', location.pathname + location.search);
+      logConfirmation();
     }
   </script>
 @endsection

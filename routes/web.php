@@ -1,6 +1,8 @@
 <?php
 
+use App\Jobs\SendOrderConfirmation;
 use App\Models\Customer;
+use Illuminate\Support\Facades\Cache;
 use App\Models\Order;
 use App\Services\ReceiptPdf;
 use App\Models\Product;
@@ -10,7 +12,12 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'billing')->name('billing');
 
 Route::middleware('signed')->group(function () {
-    Route::get('/receipts/{order}', function (Order $order) {
+    Route::get('/receipts/{order}', function (Request $request, Order $order) {
+        if ($request->wantsJson()) {
+            return response()->json([
+                'confirmation' => Cache::get(SendOrderConfirmation::statusKey($order)),
+            ])->header('Cache-Control', 'private, no-store');
+        }
         return response()->view('receipt', [
             'order' => $order->load('customer', 'items.product'),
         ])->header('Cache-Control', 'private, no-store');

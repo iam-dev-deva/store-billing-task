@@ -135,12 +135,16 @@ class OrderCreationTest extends TestCase
         \Illuminate\Support\Facades\Event::fake([\Illuminate\Mail\Events\MessageSent::class]);
         \Log::spy();
         $p = $this->product();
-        $this->postJson('/api/orders', [
+        $response = $this->postJson('/api/orders', [
             'email' => 'a@example.com',
             'name' => 'A',
             'items' => [['product_id' => $p->id, 'quantity' => 1]],
         ])->assertCreated();   // sync queue in tests runs the job immediately
 
+        $this->getJson($response->json('data.receipt_url'))->assertOk()
+            ->assertJsonPath('confirmation.simulated', true)
+            ->assertJsonPath('confirmation.attachment', $response->json('data.number').'.pdf')
+            ->assertJsonMissingPath('confirmation.to');
         \Log::shouldHaveReceived('info')->with('Order confirmation email sent', \Mockery::type('array'))->once();
         \Illuminate\Support\Facades\Event::assertDispatched(\Illuminate\Mail\Events\MessageSent::class, function ($event) {
             $file = $event->message->getAttachments()[0];
